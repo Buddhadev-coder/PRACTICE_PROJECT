@@ -30,3 +30,18 @@ var swiper = new Swiper(".mySwiper", {
         },
     },
 });
+
+
+const Buttons = document.querySelectorAll(".tab-btn")
+const contents = document.querySelectorAll(".tab-content")
+Buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        Buttons.forEach(b => b.classList.remove("active"))
+
+
+        contents.forEach(c => c.classList.remove("active"))
+        button.classList.add("active")
+        document.getElementById(button.dataset.target).classList.add("active")
+    })
+
+});
